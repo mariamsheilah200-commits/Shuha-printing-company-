@@ -1,0 +1,74 @@
+:root{--bg:#fbfaf6;--ink:#17181c;--mute:#5b5f68;--card:#fff;--line:#e3e0d6;--c:#00a3d9;--m:#e5167f;--y:#ffd400;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14151a;--ink:#f3f1ea;--mute:#a4a8b2;--card:#1c1d24;--line:#2d2f38}}
+:root[data-theme="dark"]{--bg:#14151a;--ink:#f3f1ea;--mute:#a4a8b2;--card:#1c1d24;--line:#2d2f38}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+
+/* Colors */
+.cyan{background:var(--c)}
+.magenta{background:var(--m)}
+.yellow{background:var(--y)}
+
+/* Layout */
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.dots{display:inline-flex}
+.dots i{width:14px;height:14px;border-radius:50%;display:block;mix-blend-mode:multiply}
+.dots i+i{margin-left:-5px}
+nav a{margin-left:18px;text-decoration:none;font-weight:600;font-size:.95rem}
+
+/* Hero */
+.hero{padding:48px 0 64px}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero h1 span{display:block;position:relative}
+.reg{display:inline-block;position:relative}
+.reg::before,.reg::after{content:attr(data-t);position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
+.reg::before{color:var(--c);transform:translate(-4px,2px)}
+.reg::after{color:var(--m);transform:translate(4px,-2px)}
+.reg b{position:relative;font-weight:inherit;color:var(--ink)}
+.hero p{max-width:46ch;color:var(--mute);font-size:1.15rem;margin:24px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.w{background:#25d366;border-color:#25d366;color:#07240f}
+.open{margin-top:22px;font-size:.95rem;color:var(--mute)}
+
+/* Sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:24px;letter-spacing:-.02em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{margin:0;color:var(--mute)}
+.bar{height:6px;border-radius:3px;margin-bottom:16px;width:48px}
+
+/* Prices */
+.table-wrap{overflow-x:auto}
+.price{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.price td{padding:14px 18px;border-bottom:1px solid var(--line)}
+.price tr:last-child td{border:0}
+.price td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.note{color:var(--mute);font-size:.92rem;margin-top:12px}
+
+/* Why choose us */
+.why{padding:0;margin:0;max-width:60ch}
+.why li{margin-bottom:14px;list-style:none;padding-left:34px;position:relative}
+.why li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:6px 0 0 -3px var(--m)}
+
+/* Location and contact */
+.loc{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.route{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.route h3{margin-bottom:6px}
+.directions{margin-top:18px}
+.contact{margin:0}
+address{font-style:normal}
+
+/* Footer and WhatsApp button */
+footer{padding:28px 0 40px;color:var(--mute);border-top:1px solid var(--line);font-size:.92rem}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#07240f;font-weight:600;text-decoration:none;padding:14px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:5}
